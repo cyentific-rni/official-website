@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+const mailbox = 'value@cyentific.eu';
+const base = import.meta.env.BASE_URL;
+const request = 'Please add this email address to the Cyentific waitlist. I would like to receive email about early access and SOC playbook exercises. I can unsubscribe at any time.';
+const join = `mailto:${mailbox}?subject=Cyentific%20waitlist%20signup&body=${encodeURIComponent(request)}`;
+---
+<Base title="Join the Cyentific waitlist" description="Receive invitations to try a SOC handover exercise and hear about early access to Cyentific’s security playbook tools.">
+  <section class="page-hero">
+    <div class="shell">
+      <span class="eyebrow">CYENTIFIC WAITLIST</span>
+      <h1>One rule changes.<br/><span>Will both shifts know?</span></h1>
+      <p>When two clients have different escalation rules, a handover can leave the next analyst guessing. Join the waitlist for early access updates and invitations to compare two shifts’ decisions on a fictional alert.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="shell signup">
+      <div>
+        <h2>Join by email</h2>
+        <p>Review the request in your email app, then send it from the address you want to use. Only a sent request reaches our team.</p>
+        <Button href={join} variant="dark">Open signup email</Button>
+        <p class="form-note">You can unsubscribe at any time by replying “unsubscribe”. <a href={`${base}privacy.html#waitlist`}>How we use your address</a></p>
+      </div>
+      <div class="copy">
+        <h3>Prefer webmail?</h3>
+        <p>Send the following message to <strong>{mailbox}</strong> with the subject <strong>Cyentific waitlist signup</strong>.</p>
+        <blockquote>{request}</blockquote>
+        <p class="form-note">Please leave out client names, incident data and security logs.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+.signup{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,76px);align-items:start}
+.signup p{line-height:1.7;margin:1rem 0}
+.signup h2{font-size:clamp(2rem,4vw,3rem)}
+.copy{padding:clamp(20px,3vw,36px);background:#f0f6f6;border-radius:18px;overflow-wrap:anywhere}
+blockquote{margin:0;padding-left:18px;border-left:3px solid #15786c;line-height:1.65}
+.form-note a{text-decoration:underline}
+@media(max-width:760px){.signup{grid-template-columns:minmax(0,1fr)}}
+</style>

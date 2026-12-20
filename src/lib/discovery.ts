@@ -8,7 +8,7 @@ import {isPreview} from './deployment';
 
 export const securityExpires='2027-10-31T23:59:59Z';
 export const discoveryFiles=['robots.txt','robot.txt','llms.txt','llms-full.txt','ai.txt','security.txt','.well-known/security.txt'];
-export const pagePaths=['','omnires.html','nsoar.html','services.html','company.html','contact.html','privacy.html','legal.html'];
+export const pagePaths=['','omnires.html','nsoar.html','services.html','company.html','contact.html','waitlist.html','privacy.html','legal.html'];
 export const siteUrl=(siteOrigin:URL|undefined, path='')=>new URL(`${import.meta.env.BASE_URL}${path}`,siteOrigin).href;
 
 export function discoveryContent(file:string,origin:URL|undefined):string {

@@ -7,6 +7,8 @@ import ContactPrivacy from '../components/ContactPrivacy.astro';
   <section class="page-hero"><div class="shell"><span class="eyebrow">PRIVACY</span><h1>Privacy<br/><span>notice.</span></h1><p>How Cyentific processes personal data when you use this website or contact us.</p></div></section>
   <section class="section"><div class="shell"><article class="legal-prose">
     <Fragment set:html={privacy.intro}/>
+    <h2 id="waitlist">Waitlist emails</h2>
+    <p>If you send a signup request, CYENTIFIC LTD uses your sending address and request to manage the waitlist and email you about early access and SOC playbook exercises with your consent. To withdraw, reply “unsubscribe” or email value@cyentific.eu from that address. We use withdrawal requests to stop waitlist emails.</p>
     {privacy.sections.map(section=><Fragment><h2 id={section.id}>{section.heading}</h2>{section.kind === 'contact' ? <ContactPrivacy/> : <Fragment set:html={section.body}/>}</Fragment>)}
   </article></div></section>
 </Base>
