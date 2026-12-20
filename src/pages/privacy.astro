@@ -8,7 +8,8 @@ import ContactPrivacy from '../components/ContactPrivacy.astro';
   <section class="section"><div class="shell"><article class="legal-prose">
     <Fragment set:html={privacy.intro}/>
     <h2 id="waitlist">Waitlist emails</h2>
-    <p>If you send a signup request, CYENTIFIC LTD uses your sending address and request to manage the waitlist and email you about early access and SOC playbook exercises with your consent. To withdraw, reply “unsubscribe” or email value@cyentific.eu from that address. We use withdrawal requests to stop waitlist emails.</p>
+    <p>When you request the two-shift kit, CYENTIFIC LTD records your name, work email, organisation, team type, request time and email preferences in its CRM. We use these details to deliver the kit and handle your request. Resend processes the recipient address and message for delivery. Our signup service temporarily uses your network address to limit abuse.</p>
+    <p>Early access and SOC exercise emails are optional. If you choose them on the form, confirm your address through the welcome email. We keep evidence of the request, confirmation and any withdrawal. Use the unsubscribe link in a waitlist email or email <a href="mailto:value@cyentific.eu">value@cyentific.eu</a> from the same address. You can also join or withdraw by contacting that mailbox directly.</p>
     {privacy.sections.map(section=><Fragment><h2 id={section.id}>{section.heading}</h2>{section.kind === 'contact' ? <ContactPrivacy/> : <Fragment set:html={section.body}/>}</Fragment>)}
   </article></div></section>
 </Base>
