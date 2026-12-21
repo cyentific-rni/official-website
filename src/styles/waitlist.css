@@ -42,6 +42,7 @@
 .kit-card label.kit-choice { display: flex; align-items: flex-start; gap: 11px; font-weight: 500; line-height: 1.55; cursor: pointer; color: #3c5068; }
 .kit-choice input { margin: 2px 0; flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--mint-dark); }
 .kit-choice strong { color: var(--navy); font-weight: 800; }
+.kit-card label.kit-choice[hidden] { display: none; }
 .kit-card .button { width: 100%; border-radius: 8px; font-size: 15px; font-weight: 700; gap: 8px; margin-top: 18px; }
 .kit-card form .button { margin-top: 0; }
 .kit-card button:disabled { opacity: .65; cursor: wait; }

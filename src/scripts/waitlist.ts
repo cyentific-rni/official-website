@@ -18,7 +18,12 @@ function panel(heading: string, details: string, label?: string) {
   title.focus()
 }
 
-async function send(payload: Record<string, string | boolean>, submit: HTMLButtonElement) {
+type Attribution = { source: string; campaign: string }
+
+async function send(
+  payload: Record<string, string | boolean | Attribution>,
+  submit: HTMLButtonElement,
+) {
   if (!endpoint || submit.disabled) return false
   submit.disabled = true
   card.setAttribute('aria-busy', 'true')
@@ -77,6 +82,24 @@ if (match) {
   }
 } else if (form && endpoint) {
   const submit = form.querySelector('button')!
+  const query = new URLSearchParams(location.search)
+  const channels = new Map([
+    ['linkedin', 'LinkedIn'], ['youtube', 'YouTube'], ['partner', 'Partner'], ['community', 'Community'],
+    ['event', 'Event'], ['newsletter', 'Newsletter'], ['website', 'Website'], ['search', 'Search'],
+  ])
+  const themes = new Map([
+    ['handover-check', 'Shift handover'],
+    ['client-onboarding', 'Client onboarding'],
+  ])
+  const single = (key: string) => query.getAll(key).length === 1 ? query.get(key)! : ''
+  const source = single('utm_source')
+  const campaign = single('utm_campaign')
+  const known = channels.has(source) && themes.has(campaign)
+  const share = form.querySelector<HTMLInputElement>('input[name=share_source]')!
+  if (known) {
+    form.querySelector<HTMLElement>('#promotion-label')!.textContent = channels.get(source) + ' · ' + themes.get(campaign)
+    form.querySelector<HTMLElement>('#share-promotion')!.hidden = false
+  }
   const updates = form.querySelector<HTMLInputElement>('input[name=updates]')!
   updates.addEventListener('change', () => {
     submit.querySelector('span')!.textContent = updates.checked ? 'Send the kit and signup link' : 'Email me the kit'
@@ -88,6 +111,7 @@ if (match) {
     const wantsUpdates = updates.checked
     const sent = await send({
       type: 'Signup', offer: 'ShiftKit', policy: 'shift-kit-v1', updates: wantsUpdates,
+      ...(known && share.checked ? { attribution: { source, campaign } } : {}),
       first_name: value('first_name'), last_name: value('last_name'), email: value('email'),
       company: value('company'), segment: value('segment'), website: value('website'),
     }, submit)

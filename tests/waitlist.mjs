@@ -97,6 +97,36 @@ try {
     await open('#confirm=invalid');
     await page.getByText('Check your link').waitFor();
     assert.equal(requests.length,5);
+    for (const query of [
+      '?utm_source=unknown&utm_campaign=handover-check',
+      '?utm_source=event&utm_source=partner&utm_campaign=client-onboarding',
+      '?utm_source=event&utm_campaign=personal',
+      '?utm_source=event&utm_campaign=handover-check&utm_campaign=client-onboarding',
+    ]) {
+      await open(query);
+      await submit.waitFor();
+      assert.ok(await page.locator('#share-promotion').isHidden());
+    }
+    for (const consent of [false, true]) {
+      await open('?utm_source=partner&utm_campaign=client-onboarding&click_id=discard');
+      const share = page.locator('input[name=share_source]');
+      await share.waitFor();
+      assert.equal(await share.isChecked(),false);
+      assert.equal(await page.locator('input[name=updates]').isChecked(),false);
+      if (consent) await share.check();
+      await page.getByLabel('First name').fill('Ari');
+      await page.getByLabel('Work email').fill('ari@example.org');
+      await page.getByLabel('Organisation').fill('Blue Sea');
+      await page.getByLabel('Team type').selectOption('SOC');
+      await shot('promotion-choice',360,720);
+      await submit.click();
+      await page.getByText('Check your inbox').waitFor();
+      assert.deepEqual(requests.at(-1).attribution, consent ? {
+        source: 'partner', campaign: 'client-onboarding',
+      } : undefined);
+      assert.equal(requests.at(-1).updates,false);
+      assert.ok(!JSON.stringify(requests.at(-1)).includes('discard'));
+    }
     console.log('Waitlist layouts, accessibility, choices, retry, confirmation and withdrawal passed');
   }
   assert.deepEqual(errors,[]);
